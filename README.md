@@ -20,6 +20,21 @@
 
 示例使用虚构数据。图中二维码指向保留的 .invalid 域名，无法联网。页面设计可随参考图变化。
 
+## 贺卡声音
+
+制作时先选「音乐和音效都要」「只保留音效」「只保留音乐」「都不要」。仅包含音乐时再选「AI 生成音乐」或「自己上传音乐」。音乐由助手调用可用的生成工具或由用户提供。静态海报不播放声音。
+
+可选的本地脚本将已有音频嵌入无声模板。以下命令在不同的新设计目录中分别使用，输出文件必须尚不存在。同目录还需放置 poster.html，再按下方流程校验和预览。
+
+~~~powershell
+& $py scripts/sound.py examples/card.html design/card.html both --source generated --music track.mp3 --effect open.wav
+& $py scripts/sound.py examples/card.html design/card.html effects --effect open.wav
+& $py scripts/sound.py examples/card.html design/card.html music --source uploaded --music track.mp3
+& $py scripts/sound.py examples/card.html design/card.html silent
+~~~
+
+脚本只打包音频，不联网、不生成音乐。支持 MP3、WAV、M4A、AAC、OGG，实际解码取决于浏览器。请使用可公开分发且已检查元数据的短音频，优先 MP3。开信按钮 #open 触发循环音乐和一次性音效，#again 返回封面。都不要时直接沿用无声模板，不会移除模板自带的声音。请用手机检查播放与静音。网页体积会增加，音频可被提取。
+
 ## 安装
 
 下载 ZIP 并解压，将含 SKILL.md 的 greeting-poster 文件夹放到 Codex 用户目录 ~/.codex/skills/ 下，重启或重新加载技能。也可以直接让支持看图、编写 HTML 和运行本地脚本的助手读取 SKILL.md。仅下载代码不会自动运行 AI。
