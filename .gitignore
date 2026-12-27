@@ -1,0 +1,10 @@
+.venv/
+.testdeps/
+__pycache__/
+*.pyc
+runs/
+*.xlsx
+*.zip
+.env*
+*.csv
+!examples/people.csv
